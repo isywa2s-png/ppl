@@ -1,0 +1,3391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Sistema de Controle Administrativo da SGB - BFE">
+
+    <title>SGB • Sistema de Controle</title>
+
+    <!-- Ícones FontAwesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Fonte -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Ícone da aba do site -->
+<link rel="icon" type="image/png" href="logo.png">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         TELA DE LOGIN
+    ========================================================== -->
+
+    <section id="loginScreen" class="login-screen">
+
+        <div class="login-background">
+            <div class="login-glow glow-one"></div>
+            <div class="login-glow glow-two"></div>
+            <div class="login-grid"></div>
+        </div>
+
+        <div class="login-container">
+
+            <div class="login-logo">
+                <div class="logo-symbol">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="logo-text">
+                    <span class="logo-title">SGB</span>
+                    <span class="logo-subtitle">
+                        Secretaria Geral do BFE
+                    </span>
+                </div>
+            </div>
+
+            <div class="login-card">
+
+                <!-- ABAS -->
+                <div
+                    class="login-tabs"
+                    style="
+                        display:flex;
+                        gap:10px;
+                        margin-bottom:20px;
+                        border-bottom:1px solid rgba(255,255,255,0.1);
+                        padding-bottom:10px;
+                    "
+                >
+
+                    <button
+                        type="button"
+                        id="tabLoginBtn"
+                        class="tab-btn active"
+                        style="
+                            flex:1;
+                            padding:12px;
+                            background:rgba(255,255,255,0.05);
+                            border:1px solid rgba(255,255,255,0.1);
+                            color:#fff;
+                            cursor:pointer;
+                            border-radius:8px;
+                            font-weight:700;
+                        "
+                        onclick="switchAuthTab('login')"
+                    >
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+                    </button>
+
+                    <button
+                        type="button"
+                        id="tabRegisterBtn"
+                        class="tab-btn"
+                        style="
+                            flex:1;
+                            padding:12px;
+                            background:transparent;
+                            border:1px solid transparent;
+                            color:#888;
+                            cursor:pointer;
+                            border-radius:8px;
+                            font-weight:700;
+                        "
+                        onclick="switchAuthTab('register')"
+                    >
+                        <i class="fa-solid fa-user-plus"></i>
+                        Criar Conta
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     PAINEL DE LOGIN
+                ================================================== -->
+
+                <div id="loginFormPanel">
+
+                    <div class="login-header">
+
+                        <span class="login-tag">
+                            <i class="fa-solid fa-lock"></i>
+                            ACESSO RESTRITO
+                        </span>
+
+                        <h1>
+                            Bem-vindo
+                        </h1>
+
+                        <p>
+                            Entre no sistema administrativo da
+                            Secretaria Geral do BFE.
+                        </p>
+
+                    </div>
+
+
+                    <form
+                        id="loginForm"
+                        autocomplete="off"
+                        onsubmit="handleLoginSubmit(event)"
+                    >
+
+                        <!-- USUÁRIO -->
+
+                        <div class="input-group">
+
+                            <label for="username">
+                                <i class="fa-solid fa-user"></i>
+                                Usuário
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i
+                                    class="fa-solid fa-user-shield input-icon"
+                                ></i>
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    placeholder="Digite seu usuário"
+                                    autocomplete="username"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SENHA -->
+
+                        <div class="input-group">
+
+                            <label for="password">
+                                <i class="fa-solid fa-lock"></i>
+                                Senha
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i
+                                    class="fa-solid fa-key input-icon"
+                                ></i>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Digite sua senha"
+                                    autocomplete="current-password"
+                                >
+
+                                <button
+                                    type="button"
+                                    id="togglePassword"
+                                    class="password-toggle"
+                                    aria-label="Mostrar senha"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DICA -->
+
+                        <div
+                            style="
+                                display:flex;
+                                align-items:center;
+                                gap:8px;
+                                margin:-5px 0 15px;
+                                color:#777;
+                                font-size:11px;
+                            "
+                        >
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <span>
+                                Informe usuário e senha com pelo menos
+                                <strong style="color:#a81717;">
+                                    4 caracteres
+                                </strong>.
+                            </span>
+
+                        </div>
+
+
+                        <!-- ERRO -->
+
+                        <div
+                            id="loginError"
+                            class="login-error"
+                            hidden
+                        >
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            <span>
+                                Usuário ou senha incorretos.
+                            </span>
+                        </div>
+
+
+                        <!-- SUCESSO -->
+
+                        <div
+                            id="loginSuccessMessage"
+                            class="login-success-msg"
+                            hidden
+                            style="
+                                background:rgba(16,185,129,0.15);
+                                border:1px solid #10b981;
+                                color:#10b981;
+                                padding:12px;
+                                border-radius:8px;
+                                margin-bottom:15px;
+                                text-align:center;
+                                font-size:0.9rem;
+                                font-weight:600;
+                            "
+                        >
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Login concluído com sucesso!
+                            Entrando...
+                        </div>
+
+
+                        <!-- BOTÃO -->
+
+                        <button
+                            type="submit"
+                            id="loginButton"
+                            class="login-button"
+                        >
+                            <span>
+                                ENTRAR NO SISTEMA
+                            </span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- =================================================
+                     PAINEL DE CRIAÇÃO DE CONTA
+                ================================================== -->
+
+                <div
+                    id="registerFormPanel"
+                    style="display:none;"
+                >
+
+                    <div class="login-header">
+
+                        <span class="login-tag">
+                            <i class="fa-solid fa-user-plus"></i>
+                            NOVO OPERADOR
+                        </span>
+
+                        <h1>
+                            Criar Conta
+                        </h1>
+
+                        <p>
+                            Cadastre seu acesso para utilizar o
+                            sistema administrativo.
+                        </p>
+
+                    </div>
+
+
+                    <form
+                        id="registerForm"
+                        autocomplete="off"
+                        onsubmit="handleRegisterSubmit(event)"
+                    >
+
+                        <!-- USUÁRIO -->
+
+                        <div class="input-group">
+
+                            <label for="regUsername">
+                                <i class="fa-solid fa-user"></i>
+                                Usuário
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i
+                                    class="fa-solid fa-user-plus input-icon"
+                                ></i>
+
+                                <input
+                                    type="text"
+                                    id="regUsername"
+                                    name="regUsername"
+                                    placeholder="Escolha seu usuário"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SENHA -->
+
+                        <div class="input-group">
+
+                            <label for="regPassword">
+                                <i class="fa-solid fa-lock"></i>
+                                Senha
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i
+                                    class="fa-solid fa-key input-icon"
+                                ></i>
+
+                                <input
+                                    type="password"
+                                    id="regPassword"
+                                    name="regPassword"
+                                    placeholder="Crie uma senha"
+                                    autocomplete="new-password"
+                                >
+
+                                <button
+                                    type="button"
+                                    id="toggleRegisterPassword"
+                                    class="password-toggle"
+                                    aria-label="Mostrar senha"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INFORMAÇÃO -->
+
+                        <div
+                            style="
+                                display:flex;
+                                align-items:flex-start;
+                                gap:9px;
+                                margin:-3px 0 17px;
+                                padding:10px 12px;
+                                border:1px solid rgba(168,23,23,0.2);
+                                border-radius:8px;
+                                background:rgba(117,15,15,0.08);
+                                color:#888;
+                                font-size:11px;
+                                line-height:1.5;
+                            "
+                        >
+                            <i
+                                class="fa-solid fa-shield-halved"
+                                style="color:#a81717;margin-top:2px;"
+                            ></i>
+
+                            <span>
+                                Usuário e senha devem possuir pelo menos
+                                <strong style="color:#ddd;">
+                                    4 caracteres
+                                </strong>.
+                            </span>
+
+                        </div>
+
+
+                        <!-- ERRO -->
+
+                        <div
+                            id="registerErrorMsg"
+                            class="login-error"
+                            hidden
+                        >
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            <span>
+                                Preencha corretamente os dados da conta.
+                            </span>
+                        </div>
+
+
+                        <!-- SUCESSO -->
+
+                        <div
+                            id="registerSuccessMsg"
+                            hidden
+                            style="
+                                background:rgba(16,185,129,0.15);
+                                border:1px solid #10b981;
+                                color:#10b981;
+                                padding:12px;
+                                border-radius:8px;
+                                margin-bottom:15px;
+                                text-align:center;
+                                font-size:0.85rem;
+                                font-weight:600;
+                            "
+                        >
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Conta criada com sucesso!
+                            Voltando para o login...
+                        </div>
+
+
+                        <!-- BOTÃO -->
+
+                        <button
+                            type="submit"
+                            class="login-button"
+                        >
+                            <span>
+                                CADASTRAR E VOLTAR
+                            </span>
+
+                            <i class="fa-solid fa-check-double"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- RODAPÉ -->
+
+                <div class="login-footer">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Sistema administrativo • SGB / BFE
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         SISTEMA PRINCIPAL
+    ========================================================== -->
+
+    <div
+        id="app"
+        class="app"
+        hidden
+    >
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="sidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="brand-info">
+
+                    <strong>
+                        SGB
+                    </strong>
+
+                    <span>
+                        Controle BFE
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRINCIPAL -->
+
+            <div class="sidebar-section">
+
+                <span class="sidebar-section-title">
+                    PRINCIPAL
+                </span>
+
+                <nav class="sidebar-nav">
+
+                    <button
+                        class="nav-item active"
+                        data-page="dashboard"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </button>
+
+
+                    <button
+                        class="nav-item"
+                        data-page="membros"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-users"></i>
+                        <span>Membros</span>
+                    </button>
+
+
+                    <button
+                        class="nav-item"
+                        data-page="inatividade"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-user-clock"></i>
+                        <span>Inatividade</span>
+                    </button>
+
+
+                    <button
+                        class="nav-item"
+                        data-page="cotas"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Cotas</span>
+                    </button>
+
+                </nav>
+
+            </div>
+
+
+            <!-- CATEGORIAS -->
+
+            <div class="sidebar-section">
+
+                <span class="sidebar-section-title">
+                    CATEGORIAS
+                </span>
+
+                <nav
+                    class="sidebar-nav category-nav"
+                >
+
+                    <button
+                        class="nav-item category-item"
+                        data-category="Candidato"
+                        type="button"
+                    >
+                        <span
+                            class="category-dot candidate"
+                        ></span>
+
+                        <span>
+                            Candidato
+                        </span>
+                    </button>
+
+
+                    <button
+                        class="nav-item category-item"
+                        data-category="Praças"
+                        type="button"
+                    >
+                        <span
+                            class="category-dot praça"
+                        ></span>
+
+                        <span>
+                            Praças
+                        </span>
+                    </button>
+
+
+                    <button
+                        class="nav-item category-item"
+                        data-category="Graduados"
+                        type="button"
+                    >
+                        <span
+                            class="category-dot graduado"
+                        ></span>
+
+                        <span>
+                            Graduados
+                        </span>
+                    </button>
+
+
+                    <button
+                        class="nav-item category-item"
+                        data-category="Oficiais"
+                        type="button"
+                    >
+                        <span
+                            class="category-dot oficial"
+                        ></span>
+
+                        <span>
+                            Oficiais
+                        </span>
+                    </button>
+
+
+                    <button
+                        class="nav-item category-item"
+                        data-category="Generais"
+                        type="button"
+                    >
+                        <span
+                            class="category-dot general"
+                        ></span>
+
+                        <span>
+                            Generais
+                        </span>
+                    </button>
+
+
+                    <button
+                        class="nav-item category-item"
+                        data-category="Supervisor"
+                        type="button"
+                    >
+                        <span
+                            class="category-dot supervisor"
+                        ></span>
+
+                        <span>
+                            Supervisor
+                        </span>
+                    </button>
+
+                </nav>
+
+            </div>
+
+
+            <!-- RODAPÉ SIDEBAR -->
+
+            <div class="sidebar-bottom">
+
+                <div class="system-status">
+
+                    <span class="status-indicator"></span>
+
+                    <div>
+
+                        <strong>
+                            Sistema online
+                        </strong>
+
+                        <small>
+                            Dados sincronizados
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                    type="button"
+                >
+
+                    <i
+                        class="fa-solid fa-right-from-bracket"
+                    ></i>
+
+                    <span>
+                        Sair
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             ÁREA PRINCIPAL
+        ====================================================== -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        id="sidebarToggle"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Abrir menu"
+                    >
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+
+                    <div class="page-heading">
+
+                        <span id="breadcrumb">
+                            VISÃO GERAL
+                        </span>
+
+                        <h1 id="pageTitle">
+                            Dashboard
+                        </h1>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="current-date">
+
+                        <i
+                            class="fa-regular fa-calendar"
+                        ></i>
+
+                        <span id="currentDate">
+                            --/--/----
+                        </span>
+
+                    </div>
+
+
+                    <div class="admin-profile">
+
+                        <div class="admin-avatar">
+
+                            <i
+                                class="fa-solid fa-user-shield"
+                            ></i>
+
+                        </div>
+
+                        <div class="admin-info">
+
+                            <strong>
+                                Secretaria Geral
+                            </strong>
+
+                            <span>
+                                SGB • BFE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTEÚDO
+            ================================================== -->
+
+            <div class="content-area">
+
+
+                <!-- =================================================
+                     DASHBOARD
+                ================================================== -->
+
+                <section
+                    id="page-dashboard"
+                    class="page active-page"
+                >
+
+                    <div class="page-intro">
+
+                        <div>
+
+                            <span class="section-label">
+                                SGB • BFE
+                            </span>
+
+                            <h2>
+                                Painel de Controle
+                            </h2>
+
+                            <p>
+                                Acompanhe a situação geral dos membros,
+                                eventos, inatividade e cotas semanais.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CARDS PRINCIPAIS -->
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon total">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+
+                            <div class="stat-content">
+
+                                <span>
+                                    Total de membros
+                                </span>
+
+                                <strong id="totalMembers">
+                                    0
+                                </strong>
+
+                                <small>
+                                    Todos os cadastrados
+                                </small>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon active">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+
+                            <div class="stat-content">
+
+                                <span>
+                                    Membros ativos
+                                </span>
+
+                                <strong id="activeMembers">
+                                    0
+                                </strong>
+
+                                <small>
+                                    Em situação regular
+                                </small>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon inactive">
+                                <i class="fa-solid fa-user-clock"></i>
+                            </div>
+
+                            <div class="stat-content">
+
+                                <span>
+                                    Inativos
+                                </span>
+
+                                <strong id="inactiveMembers">
+                                    0
+                                </strong>
+
+                                <small>
+                                    Necessitam atenção
+                                </small>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon quota">
+                                <i
+                                    class="fa-solid fa-clipboard-check"
+                                ></i>
+                            </div>
+
+                            <div class="stat-content">
+
+                                <span>
+                                    Cota concluída
+                                </span>
+
+                                <strong id="quotaCompleted">
+                                    0%
+                                </strong>
+
+                                <small>
+                                    Desempenho semanal
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- SEGUNDA LINHA -->
+
+                    <div class="dashboard-grid">
+
+
+                        <!-- DISTRIBUIÇÃO -->
+
+                        <article
+                            class="dashboard-card rank-distribution"
+                        >
+
+                            <div class="card-header">
+
+                                <div>
+
+                                    <span class="card-label">
+                                        HIERARQUIA
+                                    </span>
+
+                                    <h3>
+                                        Distribuição por categoria
+                                    </h3>
+
+                                </div>
+
+                                <i
+                                    class="fa-solid fa-layer-group"
+                                ></i>
+
+                            </div>
+
+
+                            <div
+                                id="rankDistribution"
+                                class="rank-list"
+                            >
+
+                                <div class="rank-row">
+
+                                    <div class="rank-name">
+
+                                        <span
+                                            class="category-dot candidate"
+                                        ></span>
+
+                                        <span>
+                                            Candidato
+                                        </span>
+
+                                    </div>
+
+                                    <strong
+                                        data-rank-count="Candidato"
+                                    >
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="rank-row">
+
+                                    <div class="rank-name">
+
+                                        <span
+                                            class="category-dot praça"
+                                        ></span>
+
+                                        <span>
+                                            Praças
+                                        </span>
+
+                                    </div>
+
+                                    <strong
+                                        data-rank-count="Praças"
+                                    >
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="rank-row">
+
+                                    <div class="rank-name">
+
+                                        <span
+                                            class="category-dot graduado"
+                                        ></span>
+
+                                        <span>
+                                            Graduados
+                                        </span>
+
+                                    </div>
+
+                                    <strong
+                                        data-rank-count="Graduados"
+                                    >
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="rank-row">
+
+                                    <div class="rank-name">
+
+                                        <span
+                                            class="category-dot oficial"
+                                        ></span>
+
+                                        <span>
+                                            Oficiais
+                                        </span>
+
+                                    </div>
+
+                                    <strong
+                                        data-rank-count="Oficiais"
+                                    >
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="rank-row">
+
+                                    <div class="rank-name">
+
+                                        <span
+                                            class="category-dot general"
+                                        ></span>
+
+                                        <span>
+                                            Generais
+                                        </span>
+
+                                    </div>
+
+                                    <strong
+                                        data-rank-count="Generais"
+                                    >
+                                        0
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="rank-row">
+
+                                    <div class="rank-name">
+
+                                        <span
+                                            class="category-dot supervisor"
+                                        ></span>
+
+                                        <span>
+                                            Supervisor
+                                        </span>
+
+                                    </div>
+
+                                    <strong
+                                        data-rank-count="Supervisor"
+                                    >
+                                        0
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- SITUAÇÃO -->
+
+                        <article
+                            class="dashboard-card situation-card"
+                        >
+
+                            <div class="card-header">
+
+                                <div>
+
+                                    <span class="card-label">
+                                        MONITORAMENTO
+                                    </span>
+
+                                    <h3>
+                                        Situação dos membros
+                                    </h3>
+
+                                </div>
+
+                                <i
+                                    class="fa-solid fa-chart-pie"
+                                ></i>
+
+                            </div>
+
+
+                            <div class="situation-overview">
+
+                                <div class="situation-circle">
+
+                                    <div class="circle-content">
+
+                                        <strong
+                                            id="activePercentage"
+                                        >
+                                            0%
+                                        </strong>
+
+                                        <span>
+                                            ativos
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="situation-legend">
+
+                                    <div>
+
+                                        <span
+                                            class="legend-dot active-dot"
+                                        ></span>
+
+                                        <span>
+                                            Ativos
+                                        </span>
+
+                                        <strong
+                                            id="legendActive"
+                                        >
+                                            0
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span
+                                            class="legend-dot warning-dot"
+                                        ></span>
+
+                                        <span>
+                                            Atenção
+                                        </span>
+
+                                        <strong
+                                            id="legendWarning"
+                                        >
+                                            0
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span
+                                            class="legend-dot danger-dot"
+                                        ></span>
+
+                                        <span>
+                                            Inativos
+                                        </span>
+
+                                        <strong
+                                            id="legendInactive"
+                                        >
+                                            0
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- ALERTAS -->
+
+                    <article class="dashboard-card alerts-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    ATENÇÃO
+                                </span>
+
+                                <h3>
+                                    Membros que precisam de acompanhamento
+                                </h3>
+
+                            </div>
+
+                            <button
+                                id="viewInactiveButton"
+                                class="small-button"
+                                type="button"
+                            >
+                                Ver todos
+                                <i
+                                    class="fa-solid fa-arrow-right"
+                                ></i>
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="dashboardAlerts"
+                            class="alerts-list"
+                        >
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    <i
+                                        class="fa-solid fa-circle-check"
+                                    ></i>
+                                </div>
+
+                                <strong>
+                                    Nenhum alerta no momento
+                                </strong>
+
+                                <span>
+                                    Os membros que necessitarem
+                                    de acompanhamento aparecerão aqui.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                     MEMBROS
+                ================================================== -->
+
+                <section
+                    id="page-membros"
+                    class="page"
+                >
+
+                    <div
+                        class="page-intro page-intro-with-actions"
+                    >
+
+                        <div>
+
+                            <span class="section-label">
+                                GERENCIAMENTO
+                            </span>
+
+                            <h2>
+                                Membros
+                            </h2>
+
+                            <p>
+                                Consulte e acompanhe todos os membros
+                                organizados por categoria.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="addMemberButton"
+                            class="primary-button"
+                            type="button"
+                        >
+
+                            <i
+                                class="fa-solid fa-user-plus"
+                            ></i>
+
+                            Novo membro
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- PESQUISA -->
+
+                    <div class="search-panel">
+
+                        <div class="search-box">
+
+                            <i
+                                class="fa-solid fa-magnifying-glass"
+                            ></i>
+
+                            <input
+                                type="search"
+                                id="memberSearch"
+                                placeholder="Pesquisar por Roblox ou Discord..."
+                                autocomplete="off"
+                            >
+
+                            <button
+                                id="clearSearch"
+                                type="button"
+                                class="clear-search"
+                                aria-label="Limpar pesquisa"
+                            >
+
+                                <i
+                                    class="fa-solid fa-xmark"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="filter-group">
+
+                            <select
+                                id="rankFilter"
+                                class="filter-select"
+                            >
+
+                                <option value="all">
+                                    Todas as categorias
+                                </option>
+
+                                <option value="Candidato">
+                                    Candidato
+                                </option>
+
+                                <option value="Praças">
+                                    Praças
+                                </option>
+
+                                <option value="Graduados">
+                                    Graduados
+                                </option>
+
+                                <option value="Oficiais">
+                                    Oficiais
+                                </option>
+
+                                <option value="Generais">
+                                    Generais
+                                </option>
+
+                                <option value="Supervisor">
+                                    Supervisor
+                                </option>
+
+                            </select>
+
+
+                            <select
+                                id="statusFilter"
+                                class="filter-select"
+                            >
+
+                                <option value="all">
+                                    Todas as situações
+                                </option>
+
+                                <option value="active">
+                                    Ativos
+                                </option>
+
+                                <option value="warning">
+                                    Atenção
+                                </option>
+
+                                <option value="inactive">
+                                    Inativos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTADOR -->
+
+                    <div class="results-info">
+
+                        <span>
+
+                            Exibindo
+
+                            <strong id="membersShown">
+                                0
+                            </strong>
+
+                            de
+
+                            <strong id="membersTotal">
+                                0
+                            </strong>
+
+                            membros
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- MEMBROS -->
+
+                    <div
+                        id="membersContainer"
+                        class="members-container"
+                    >
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     INATIVIDADE
+                ================================================== -->
+
+                <section
+                    id="page-inatividade"
+                    class="page"
+                >
+
+                    <div class="page-intro">
+
+                        <div>
+
+                            <span class="section-label">
+                                MONITORAMENTO
+                            </span>
+
+                            <h2>
+                                Controle de Inatividade
+                            </h2>
+
+                            <p>
+                                Acompanhe há quantos dias cada membro
+                                está sem participar de eventos.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEGENDA -->
+
+                    <div class="inactivity-legend">
+
+                        <div class="legend-title">
+
+                            <i
+                                class="fa-solid fa-circle-info"
+                            ></i>
+
+                            Classificação de inatividade
+
+                        </div>
+
+
+                        <div class="inactivity-levels">
+
+                            <div
+                                class="inactivity-level level-0"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    0 dias
+                                </strong>
+
+                                <small>
+                                    Ativo — em dia
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-1"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    1 dia
+                                </strong>
+
+                                <small>
+                                    Atenção inicial
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-2"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    2 dias
+                                </strong>
+
+                                <small>
+                                    Atenção
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-3"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    3 dias
+                                </strong>
+
+                                <small>
+                                    Alerta
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-4"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    4 dias
+                                </strong>
+
+                                <small>
+                                    Alerta elevado
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-5"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    5 dias
+                                </strong>
+
+                                <small>
+                                    Crítico
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-6"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    6–10 dias
+                                </strong>
+
+                                <small>
+                                    Crítico elevado
+                                </small>
+
+                            </div>
+
+
+                            <div
+                                class="inactivity-level level-10"
+                            >
+
+                                <span></span>
+
+                                <strong>
+                                    10+ dias
+                                </strong>
+
+                                <small>
+                                    Crítico máximo
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LISTA -->
+
+                    <div
+                        class="dashboard-card inactivity-table-card"
+                    >
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    ACOMPANHAMENTO
+                                </span>
+
+                                <h3>
+                                    Membros por nível de inatividade
+                                </h3>
+
+                            </div>
+
+                            <span
+                                id="inactivityCount"
+                                class="count-badge"
+                            >
+                                0 membros
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="inactivityList"
+                            class="inactivity-list"
+                        >
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+
+                                    <i
+                                        class="fa-solid fa-user-check"
+                                    ></i>
+
+                                </div>
+
+                                <strong>
+                                    Nenhum membro inativo
+                                </strong>
+
+                                <span>
+                                    Não existem membros necessitando
+                                    de acompanhamento.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     COTAS
+                ================================================== -->
+
+                <section
+                    id="page-cotas"
+                    class="page"
+                >
+
+                    <div class="page-intro">
+
+                        <div>
+
+                            <span class="section-label">
+                                DESEMPENHO SEMANAL
+                            </span>
+
+                            <h2>
+                                Controle de Cotas
+                            </h2>
+
+                            <p>
+                                Consulte a meta semanal de cada categoria
+                                e o cumprimento das atividades.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COTAS -->
+
+                    <div class="quota-cards">
+
+
+                        <article class="quota-card">
+
+                            <div class="quota-header">
+
+                                <span
+                                    class="category-dot candidate"
+                                ></span>
+
+                                <div>
+
+                                    <strong>
+                                        Candidato
+                                    </strong>
+
+                                    <small>
+                                        [CANDT]
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="quota-value">
+
+                                <strong>
+                                    6,5h
+                                </strong>
+
+                                <span>
+                                    patrulhamento semanal
+                                </span>
+
+                            </div>
+
+
+                            <div class="quota-progress">
+
+                                <div
+                                    class="quota-progress-bar"
+                                    data-quota-progress="Candidato"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="quota-footer">
+
+                                <span>
+                                    Concluído
+                                </span>
+
+                                <strong
+                                    data-quota-percent="Candidato"
+                                >
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="quota-card">
+
+                            <div class="quota-header">
+
+                                <span
+                                    class="category-dot praça"
+                                ></span>
+
+                                <div>
+
+                                    <strong>
+                                        Praças
+                                    </strong>
+
+                                    <small>
+                                        [PR]
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="quota-value">
+
+                                <strong>
+                                    5h
+                                </strong>
+
+                                <span>
+                                    patrulhamento semanal
+                                </span>
+
+                            </div>
+
+
+                            <div class="quota-progress">
+
+                                <div
+                                    class="quota-progress-bar"
+                                    data-quota-progress="Praças"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="quota-footer">
+
+                                <span>
+                                    Concluído
+                                </span>
+
+                                <strong
+                                    data-quota-percent="Praças"
+                                >
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="quota-card">
+
+                            <div class="quota-header">
+
+                                <span
+                                    class="category-dot graduado"
+                                ></span>
+
+                                <div>
+
+                                    <strong>
+                                        Graduados
+                                    </strong>
+
+                                    <small>
+                                        [GD]
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="quota-value">
+
+                                <strong>
+                                    4h
+                                </strong>
+
+                                <span>
+                                    patrulhamento semanal
+                                </span>
+
+                            </div>
+
+
+                            <div class="quota-progress">
+
+                                <div
+                                    class="quota-progress-bar"
+                                    data-quota-progress="Graduados"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="quota-footer">
+
+                                <span>
+                                    Concluído
+                                </span>
+
+                                <strong
+                                    data-quota-percent="Graduados"
+                                >
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="quota-card">
+
+                            <div class="quota-header">
+
+                                <span
+                                    class="category-dot oficial"
+                                ></span>
+
+                                <div>
+
+                                    <strong>
+                                        Oficiais
+                                    </strong>
+
+                                    <small>
+                                        [OF]
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="quota-value">
+
+                                <strong>
+                                    7 TAFs
+                                </strong>
+
+                                <span>
+                                    semanal
+                                </span>
+
+                            </div>
+
+
+                            <div class="quota-alternative">
+                                Opcional: 3h de patrulha
+                            </div>
+
+
+                            <div class="quota-progress">
+
+                                <div
+                                    class="quota-progress-bar"
+                                    data-quota-progress="Oficiais"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="quota-footer">
+
+                                <span>
+                                    Concluído
+                                </span>
+
+                                <strong
+                                    data-quota-percent="Oficiais"
+                                >
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="quota-card">
+
+                            <div class="quota-header">
+
+                                <span
+                                    class="category-dot general"
+                                ></span>
+
+                                <div>
+
+                                    <strong>
+                                        Generais
+                                    </strong>
+
+                                    <small>
+                                        [GEN]
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="quota-value">
+
+                                <strong>
+                                    5 TAFs
+                                </strong>
+
+                                <span>
+                                    semanal
+                                </span>
+
+                            </div>
+
+
+                            <div class="quota-alternative">
+                                Alternativa: 2h de patrulha
+                            </div>
+
+
+                            <div class="quota-progress">
+
+                                <div
+                                    class="quota-progress-bar"
+                                    data-quota-progress="Generais"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="quota-footer">
+
+                                <span>
+                                    Concluído
+                                </span>
+
+                                <strong
+                                    data-quota-percent="Generais"
+                                >
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="quota-card">
+
+                            <div class="quota-header">
+
+                                <span
+                                    class="category-dot supervisor"
+                                ></span>
+
+                                <div>
+
+                                    <strong>
+                                        Supervisor
+                                    </strong>
+
+                                    <small>
+                                        [SUP]
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="quota-value">
+
+                                <strong>
+                                    3 TAFs
+                                </strong>
+
+                                <span>
+                                    semanal
+                                </span>
+
+                            </div>
+
+
+                            <div class="quota-alternative">
+                                Alternativa: 1h patrulha + 2 TAFs
+                            </div>
+
+
+                            <div class="quota-progress">
+
+                                <div
+                                    class="quota-progress-bar"
+                                    data-quota-progress="Supervisor"
+                                ></div>
+
+                            </div>
+
+
+                            <div class="quota-footer">
+
+                                <span>
+                                    Concluído
+                                </span>
+
+                                <strong
+                                    data-quota-percent="Supervisor"
+                                >
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- TABELA -->
+
+                    <div
+                        class="dashboard-card quota-table-card"
+                    >
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    MEMBROS
+                                </span>
+
+                                <h3>
+                                    Situação das cotas
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Membro
+                                        </th>
+
+                                        <th>
+                                            Categoria
+                                        </th>
+
+                                        <th>
+                                            Meta
+                                        </th>
+
+                                        <th>
+                                            Realizado
+                                        </th>
+
+                                        <th>
+                                            Progresso
+                                        </th>
+
+                                        <th>
+                                            Situação
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody
+                                    id="quotaTableBody"
+                                >
+
+                                    <tr class="table-empty">
+
+                                        <td colspan="6">
+
+                                            <div class="empty-state">
+
+                                                <div class="empty-icon">
+
+                                                    <i
+                                                        class="fa-solid fa-clipboard-list"
+                                                    ></i>
+
+                                                </div>
+
+                                                <strong>
+                                                    Nenhum membro cadastrado
+                                                </strong>
+
+                                                <span>
+                                                    Os dados das cotas aparecerão
+                                                    aqui após o cadastro.
+                                                </span>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     CATEGORIA
+                ================================================== -->
+
+                <section
+                    id="page-categoria"
+                    class="page"
+                >
+
+                    <div class="page-intro">
+
+                        <div>
+
+                            <span
+                                id="categoryPageLabel"
+                                class="section-label"
+                            >
+                                CATEGORIA
+                            </span>
+
+                            <h2 id="categoryPageTitle">
+                                Categoria
+                            </h2>
+
+                            <p id="categoryPageDescription">
+                                Membros desta categoria.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="categoryMembersContainer"
+                        class="members-container"
+                    >
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         MODAL — CADASTRO / EDIÇÃO DE MEMBRO
+    ========================================================== -->
+
+    <div
+        id="memberModal"
+        class="modal-overlay"
+        hidden
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="memberModalTitle"
+        >
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="modal-label">
+                        SGB • CADASTRO
+                    </span>
+
+                    <h2 id="memberModalTitle">
+                        Novo membro
+                    </h2>
+
+                </div>
+
+
+                <button
+                    id="closeMemberModal"
+                    class="modal-close"
+                    type="button"
+                    aria-label="Fechar"
+                >
+
+                    <i
+                        class="fa-solid fa-xmark"
+                    ></i>
+
+                </button>
+
+            </div>
+
+
+            <form
+                id="memberForm"
+                class="member-form"
+                autocomplete="off"
+            >
+
+                <input
+                    type="hidden"
+                    id="memberId"
+                >
+
+
+                <!-- =================================================
+                     IDENTIFICAÇÃO
+                ================================================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <i
+                            class="fa-solid fa-id-card"
+                        ></i>
+
+                        <div>
+
+                            <strong>
+                                Identificação
+                            </strong>
+
+                            <span>
+                                Informações básicas do membro
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="memberRoblox">
+                                Nick do Roblox
+                            </label>
+
+                            <input
+                                type="text"
+                                id="memberRoblox"
+                                placeholder="Ex.: DaviLemos"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="memberDiscord">
+                                Discord
+                            </label>
+
+                            <input
+                                type="text"
+                                id="memberDiscord"
+                                placeholder="Ex.: davi.lemos"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="memberRank">
+                                Categoria
+                            </label>
+
+                            <select id="memberRank">
+
+                                <option value="">
+                                    Selecione a categoria
+                                </option>
+
+                                <option value="Candidato">
+                                    Candidato [CANDT]
+                                </option>
+
+                                <option value="Praças">
+                                    Praças [PR]
+                                </option>
+
+                                <option value="Graduados">
+                                    Graduados [GD]
+                                </option>
+
+                                <option value="Oficiais">
+                                    Oficiais [OF]
+                                </option>
+
+                                <option value="Generais">
+                                    Generais [GEN]
+                                </option>
+
+                                <option value="Supervisor">
+                                    Supervisor [SUP]
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ATIVIDADE
+                ================================================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <i
+                            class="fa-solid fa-calendar-check"
+                        ></i>
+
+                        <div>
+
+                            <strong>
+                                Atividade
+                            </strong>
+
+                            <span>
+                                Últimas atividades realizadas
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="lastEvent">
+                                Último evento
+                            </label>
+
+                            <select id="lastEvent">
+
+                                <option value="">
+                                    Selecione a atividade
+                                </option>
+
+                                <option value="PVP">
+                                    ⚔️ PVP
+                                </option>
+
+                                <option value="Parkour">
+                                    🏃 Parkour
+                                </option>
+
+                                <option value="Ranqueado">
+                                    🏆 Ranqueado
+                                </option>
+
+                                <option value="Operação">
+                                    🎯 Operação
+                                </option>
+
+                                <option value="Patrulhamento">
+                                    🛡️ Patrulhamento
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="lastEventDate">
+                                Data do último evento
+                            </label>
+
+                            <input
+                                type="date"
+                                id="lastEventDate"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="eventType">
+                                Tipo do evento
+                            </label>
+
+                            <select id="eventType">
+
+                                <option value="">
+                                    Selecione
+                                </option>
+
+                                <option value="PVP">
+                                    ⚔️ PVP
+                                </option>
+
+                                <option value="Parkour">
+                                    🏃 Parkour
+                                </option>
+
+                                <option value="Ranqueado">
+                                    🏆 Ranqueado
+                                </option>
+
+                                <option value="Operação">
+                                    🎯 Operação
+                                </option>
+
+                                <option value="Patrulhamento">
+                                    🛡️ Patrulhamento
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="inactiveDays">
+                                Dias de inatividade
+                            </label>
+
+                            <input
+                                type="number"
+                                id="inactiveDays"
+                                min="0"
+                                max="999"
+                                value="0"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     CONTROLE DISCIPLINAR
+                ================================================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <i
+                            class="fa-solid fa-shield"
+                        ></i>
+
+                        <div>
+
+                            <strong>
+                                Controle disciplinar
+                            </strong>
+
+                            <span>
+                                Aval e advertências
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="hasAval">
+                                Possui aval?
+                            </label>
+
+                            <select id="hasAval">
+
+                                <option value="nao">
+                                    Não
+                                </option>
+
+                                <option value="sim">
+                                    Sim
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div
+                            id="avalTimeGroup"
+                            class="form-group"
+                        >
+
+                            <label for="avalTime">
+                                Tempo de aval
+                            </label>
+
+                            <input
+                                type="text"
+                                id="avalTime"
+                                placeholder="Ex.: 7 dias"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="hasWarning">
+                                Possui advertência?
+                            </label>
+
+                            <select id="hasWarning">
+
+                                <option value="nao">
+                                    Não
+                                </option>
+
+                                <option value="sim">
+                                    Sim
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     COTA
+                ================================================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <i
+                            class="fa-solid fa-list-check"
+                        ></i>
+
+                        <div>
+
+                            <strong>
+                                Cota semanal
+                            </strong>
+
+                            <span>
+                                Controle da meta semanal
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="quotaTarget">
+                                Meta semanal
+                            </label>
+
+                            <input
+                                type="text"
+                                id="quotaTarget"
+                                placeholder="Definida automaticamente"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="quotaCompletedInput">
+                                Cota realizada
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quotaCompletedInput"
+                                min="0"
+                                step="0.5"
+                                value="0"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="quotaUnit">
+                                Unidade
+                            </label>
+
+                            <select id="quotaUnit">
+
+                                <option value="horas">
+                                    Horas
+                                </option>
+
+                                <option value="tafs">
+                                    TAFs
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="quotaStatus">
+                                Situação da cota
+                            </label>
+
+                            <select id="quotaStatus">
+
+                                <option value="pendente">
+                                    Pendente
+                                </option>
+
+                                <option value="parcial">
+                                    Parcial
+                                </option>
+
+                                <option value="concluida">
+                                    Concluída
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÕES -->
+
+                <div class="modal-actions">
+
+                    <button
+                        id="cancelMemberButton"
+                        type="button"
+                        class="secondary-button"
+                    >
+
+                        <i
+                            class="fa-solid fa-xmark"
+                        ></i>
+
+                        Cancelar
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+
+                        <i
+                            class="fa-solid fa-floppy-disk"
+                        ></i>
+
+                        Salvar membro
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MODAL — VISUALIZAÇÃO DO MEMBRO
+    ========================================================== -->
+
+    <div
+        id="memberViewModal"
+        class="modal-overlay"
+        hidden
+    >
+
+        <div
+            class="modal member-view-modal"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="modal-label">
+                        PERFIL DO MEMBRO
+                    </span>
+
+                    <h2 id="viewMemberName">
+                        Membro
+                    </h2>
+
+                </div>
+
+
+                <button
+                    id="closeMemberViewModal"
+                    class="modal-close"
+                    type="button"
+                    aria-label="Fechar"
+                >
+
+                    <i
+                        class="fa-solid fa-xmark"
+                    ></i>
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="memberViewContent"
+                class="member-view-content"
+            >
+                <!-- Preenchido pelo JavaScript -->
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    id="editViewedMember"
+                    type="button"
+                    class="secondary-button"
+                >
+
+                    <i
+                        class="fa-solid fa-pen"
+                    ></i>
+
+                    Editar
+
+                </button>
+
+
+                <button
+                    id="deleteViewedMember"
+                    type="button"
+                    class="danger-button"
+                >
+
+                    <i
+                        class="fa-solid fa-trash"
+                    ></i>
+
+                    Excluir
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOAST / NOTIFICAÇÕES
+    ========================================================== -->
+
+    <div
+        id="toastContainer"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- =========================================================
+         LOADING
+    ========================================================== -->
+
+    <div
+        id="loadingOverlay"
+        class="loading-overlay"
+        hidden
+    >
+
+        <div class="loading-content">
+
+            <div class="loading-spinner"></div>
+
+            <strong>
+                Carregando sistema...
+            </strong>
+
+            <span>
+                Aguarde um momento.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         FUNÇÕES DA AUTENTICAÇÃO
+    ========================================================== -->
+
+    <script>
+
+        function switchAuthTab(tab) {
+
+            const loginPanel =
+                document.getElementById("loginFormPanel");
+
+            const registerPanel =
+                document.getElementById("registerFormPanel");
+
+            const loginBtn =
+                document.getElementById("tabLoginBtn");
+
+            const regBtn =
+                document.getElementById("tabRegisterBtn");
+
+
+            if (!loginPanel || !registerPanel) {
+                return;
+            }
+
+
+            if (tab === "login") {
+
+                loginPanel.style.display = "block";
+                registerPanel.style.display = "none";
+
+
+                if (loginBtn) {
+
+                    loginBtn.style.background =
+                        "rgba(255,255,255,0.05)";
+
+                    loginBtn.style.borderColor =
+                        "rgba(255,255,255,0.1)";
+
+                    loginBtn.style.color =
+                        "#fff";
+
+                }
+
+
+                if (regBtn) {
+
+                    regBtn.style.background =
+                        "transparent";
+
+                    regBtn.style.borderColor =
+                        "transparent";
+
+                    regBtn.style.color =
+                        "#888";
+
+                }
+
+            } else {
+
+                loginPanel.style.display = "none";
+                registerPanel.style.display = "block";
+
+
+                if (regBtn) {
+
+                    regBtn.style.background =
+                        "rgba(255,255,255,0.05)";
+
+                    regBtn.style.borderColor =
+                        "rgba(255,255,255,0.1)";
+
+                    regBtn.style.color =
+                        "#fff";
+
+                }
+
+
+                if (loginBtn) {
+
+                    loginBtn.style.background =
+                        "transparent";
+
+                    loginBtn.style.borderColor =
+                        "transparent";
+
+                    loginBtn.style.color =
+                        "#888";
+
+                }
+
+            }
+
+        }
+
+
+        /*
+         * O processamento definitivo do login ficará no script.js.
+         * Esta função existe para manter o formulário compatível
+         * com o arquivo atual.
+         */
+
+        function handleLoginSubmit(event) {
+
+            event.preventDefault();
+
+            const usuario =
+                document.getElementById("username")?.value.trim() || "";
+
+            const senha =
+                document.getElementById("password")?.value || "";
+
+            const error =
+                document.getElementById("loginError");
+
+            const success =
+                document.getElementById("loginSuccessMessage");
+
+
+            if (usuario.length < 4 || senha.length < 4) {
+
+                if (error) {
+
+                    error.hidden = false;
+
+                    const span =
+                        error.querySelector("span");
+
+                    if (span) {
+                        span.textContent =
+                            "Usuário ou senha incorretos.";
+                    }
+
+                }
+
+                if (success) {
+                    success.hidden = true;
+                }
+
+                return;
+
+            }
+
+
+            if (error) {
+                error.hidden = true;
+            }
+
+
+            if (success) {
+                success.hidden = false;
+            }
+
+
+            /*
+             * A entrada efetiva será concluída pelo script.js.
+             * O evento continua cancelado aqui para impedir
+             * recarregamento da página.
+             */
+
+            setTimeout(() => {
+
+                if (
+                    typeof window.entrarNoSistema ===
+                    "function"
+                ) {
+
+                    window.entrarNoSistema();
+
+                }
+
+            }, 350);
+
+        }
+
+
+        function handleRegisterSubmit(event) {
+
+            event.preventDefault();
+
+            const usuario =
+                document
+                    .getElementById("regUsername")
+                    ?.value
+                    .trim() || "";
+
+            const senha =
+                document
+                    .getElementById("regPassword")
+                    ?.value || "";
+
+            const error =
+                document.getElementById("registerErrorMsg");
+
+            const success =
+                document.getElementById("registerSuccessMsg");
+
+
+            if (
+                usuario.length < 4 ||
+                senha.length < 4
+            ) {
+
+                if (error) {
+
+                    error.hidden = false;
+
+                    const span =
+                        error.querySelector("span");
+
+                    if (span) {
+
+                        span.textContent =
+                            "Usuário e senha precisam ter pelo menos 4 caracteres.";
+
+                    }
+
+                }
+
+                if (success) {
+                    success.hidden = true;
+                }
+
+                return;
+
+            }
+
+
+            if (error) {
+                error.hidden = true;
+            }
+
+
+            if (typeof window.criarConta === "function") {
+
+                window.criarConta(
+                    usuario,
+                    senha
+                );
+
+                return;
+
+            }
+
+
+            if (success) {
+
+                success.hidden = false;
+
+            }
+
+
+            setTimeout(() => {
+
+                if (success) {
+                    success.hidden = true;
+                }
+
+                const usernameInput =
+                    document.getElementById("regUsername");
+
+                const passwordInput =
+                    document.getElementById("regPassword");
+
+                if (usernameInput) {
+                    usernameInput.value = "";
+                }
+
+                if (passwordInput) {
+                    passwordInput.value = "";
+                }
+
+                switchAuthTab("login");
+
+            }, 1200);
+
+        }
+
+
+        /*
+         * Mostrar / ocultar senha do cadastro
+         */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                const button =
+                    document.getElementById(
+                        "toggleRegisterPassword"
+                    );
+
+                const input =
+                    document.getElementById(
+                        "regPassword"
+                    );
+
+
+                if (!button || !input) {
+                    return;
+                }
+
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        if (
+                            input.type === "password"
+                        ) {
+
+                            input.type = "text";
+
+                            button.setAttribute(
+                                "aria-label",
+                                "Ocultar senha"
+                            );
+
+                            button.innerHTML =
+                                '<i class="fa-solid fa-eye-slash"></i>';
+
+                        } else {
+
+                            input.type = "password";
+
+                            button.setAttribute(
+                                "aria-label",
+                                "Mostrar senha"
+                            );
+
+                            button.innerHTML =
+                                '<i class="fa-solid fa-eye"></i>';
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+
+    <!-- =========================================================
+         JS PRINCIPAL
+    ========================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
